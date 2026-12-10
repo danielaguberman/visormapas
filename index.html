@@ -624,7 +624,7 @@
     function renderLayerPanel() {
         const rows = [];
         const check = (id, color, icon, label, count, extra) => `
-            <label class="flex items-center justify-between p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <label for="chk_${escapeHtml(id)}" class="flex items-center justify-between p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
                 <div class="flex items-center space-x-2 min-w-0">
                     <span class="w-2.5 h-2.5 rounded-full inline-block shrink-0" style="background:${color}"></span>
                     <span class="text-[11px] font-semibold text-slate-700 truncate" title="${escapeHtml(label)}">${icon ? `<i class="fa-solid ${icon} mr-1" style="color:${color}"></i>` : ''}${escapeHtml(label)}</span>
@@ -632,7 +632,7 @@
                 <div class="flex items-center space-x-2 shrink-0">
                     ${extra || ''}
                     <span class="text-[11px] font-mono text-slate-500">${count ?? '·'}</span>
-                    <input type="checkbox" class="layer-check w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" data-id="${escapeHtml(id)}" ${visibles.has(id) ? 'checked' : ''}>
+                    <input type="checkbox" id="chk_${escapeHtml(id)}" class="layer-check w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" data-id="${escapeHtml(id)}" ${visibles.has(id) ? 'checked' : ''}>
                 </div>
             </label>`;
         let grupoActual = null;
