@@ -473,7 +473,7 @@
           style: f => ({ color: '#222', weight: 1, fillColor: /FONAVI/i.test(f.properties.tipo) ? '#1f6fb5' : /FEDERAL/i.test(f.properties.tipo) ? '#e8a33d' : '#7b5ea7', fillOpacity: .75 }),
           popup: p => ({ titulo: p.nombre, filas: [['Tipo', dato(p.tipo)], ['Dirección', dato(p.direccion)]] }) },
 
-        { id: 'uso_residencial', grupo: 'Usos del suelo (parcelas)', label: 'Residencial', tipo: 'poligono', color: '#e8a33d', file: 'capas/uso_residencial.geojson', mb: 26, usos: true,
+        { id: 'uso_residencial', grupo: 'Usos del suelo (parcelas)', label: 'Residencial', tipo: 'poligono', color: '#e8a33d', file: 'capas/uso_residencial_1.geojson', files: ['capas/uso_residencial_1.geojson', 'capas/uso_residencial_2.geojson'], mb: 26, usos: true,
           legend: () => [['#e8a33d', 'Residencial', 'sq']], style: () => ({ color: '#b97a14', weight: .3, fillColor: '#e8a33d', fillOpacity: .8 }) },
         { id: 'uso_comercial', grupo: 'Usos del suelo (parcelas)', label: 'Comercial', tipo: 'poligono', color: '#d6453d', file: 'capas/uso_comercial.geojson', mb: 7, usos: true,
           legend: () => [['#d6453d', 'Unicomercial', 'sq'], ['#8e1b3a', 'Multicomercial', 'sq']],
@@ -760,9 +760,13 @@
         if (on && d.file && !d.features) {
             showToast(`Cargando "${d.label}" (${d.mb} MB)…`);
             try {
-                const r = await fetch(d.file);
-                if (!r.ok) throw new Error(r.status);
-                d.features = (await r.json()).features;
+                let acc = [];
+                for (const u of (d.files || [d.file])) {
+                    const r = await fetch(u);
+                    if (!r.ok) throw new Error(r.status);
+                    acc = acc.concat((await r.json()).features);
+                }
+                d.features = acc;
                 d.needsFile = false;
                 renderLayerPanel();
             } catch (e) {
