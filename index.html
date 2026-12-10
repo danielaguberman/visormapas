@@ -473,16 +473,16 @@
           style: f => ({ color: '#222', weight: 1, fillColor: /FONAVI/i.test(f.properties.tipo) ? '#1f6fb5' : /FEDERAL/i.test(f.properties.tipo) ? '#e8a33d' : '#7b5ea7', fillOpacity: .75 }),
           popup: p => ({ titulo: p.nombre, filas: [['Tipo', dato(p.tipo)], ['Dirección', dato(p.direccion)]] }) },
 
-        { id: 'uso_residencial', grupo: 'Usos del suelo (parcelas)', label: 'Residencial', tipo: 'poligono', color: '#e8a33d', file: 'capas/uso_residencial_1.geojson', files: ['capas/uso_residencial_1.geojson', 'capas/uso_residencial_2.geojson'], mb: 26, usos: true,
+        { id: 'uso_residencial', grupo: 'Usos del suelo (parcelas)', label: 'Residencial', tipo: 'poligono', color: '#e8a33d', file: 'uso_residencial_1.geojson', files: ['uso_residencial_1.geojson', 'uso_residencial_2.geojson'], mb: 26, usos: true,
           legend: () => [['#e8a33d', 'Residencial', 'sq']], style: () => ({ color: '#b97a14', weight: .3, fillColor: '#e8a33d', fillOpacity: .8 }) },
-        { id: 'uso_comercial', grupo: 'Usos del suelo (parcelas)', label: 'Comercial', tipo: 'poligono', color: '#d6453d', file: 'capas/uso_comercial.geojson', mb: 7, usos: true,
+        { id: 'uso_comercial', grupo: 'Usos del suelo (parcelas)', label: 'Comercial', tipo: 'poligono', color: '#d6453d', file: 'uso_comercial.geojson', mb: 7, usos: true,
           legend: () => [['#d6453d', 'Unicomercial', 'sq'], ['#8e1b3a', 'Multicomercial', 'sq']],
           style: f => ({ color: '#555', weight: .3, fillColor: f.properties.tipo1 === 'MULTICOMERCIAL' ? '#8e1b3a' : '#d6453d', fillOpacity: .85 }) },
-        { id: 'uso_profesional_oficinas', grupo: 'Usos del suelo (parcelas)', label: 'Profesional y oficinas', tipo: 'poligono', color: '#3f6fb5', file: 'capas/uso_profesional_oficinas.geojson', mb: 0.2, usos: true,
+        { id: 'uso_profesional_oficinas', grupo: 'Usos del suelo (parcelas)', label: 'Profesional y oficinas', tipo: 'poligono', color: '#3f6fb5', file: 'uso_profesional_oficinas.geojson', mb: 0.2, usos: true,
           legend: () => [['#3f6fb5', 'Oficinas', 'sq']], style: () => ({ color: '#244a80', weight: .4, fillColor: '#3f6fb5', fillOpacity: .85 }) },
-        { id: 'uso_industrial', grupo: 'Usos del suelo (parcelas)', label: 'Industrial', tipo: 'poligono', color: '#7b5ea7', file: 'capas/uso_industrial.geojson', mb: 1.5, usos: true,
+        { id: 'uso_industrial', grupo: 'Usos del suelo (parcelas)', label: 'Industrial', tipo: 'poligono', color: '#7b5ea7', file: 'uso_industrial.geojson', mb: 1.5, usos: true,
           legend: () => [['#7b5ea7', 'Industrial', 'sq']], style: () => ({ color: '#4d3a73', weight: .4, fillColor: '#7b5ea7', fillOpacity: .85 }) },
-        { id: 'uso_equipamiento_espacios_verdes', grupo: 'Usos del suelo (parcelas)', label: 'Equipamiento y espacios verdes', tipo: 'poligono', color: '#1f8fa6', file: 'capas/uso_equipamiento_espacios_verdes.geojson', mb: 0.6, usos: true,
+        { id: 'uso_equipamiento_espacios_verdes', grupo: 'Usos del suelo (parcelas)', label: 'Equipamiento y espacios verdes', tipo: 'poligono', color: '#1f8fa6', file: 'uso_equipamiento_espacios_verdes.geojson', mb: 0.6, usos: true,
           legend: () => [['#1f8fa6', 'Equipamiento', 'sq'], ['#4fa35f', 'Espacios verdes', 'sq']],
           style: f => ({ color: '#555', weight: .4, fillColor: f.properties.tipo1 === 'ESPACIOS VERDES' ? '#4fa35f' : '#1f8fa6', fillOpacity: .85 }) }
     ];
